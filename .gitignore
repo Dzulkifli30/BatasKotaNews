@@ -1,0 +1,8 @@
+/.env.local
+/.next
+/AGENTS.md
+/designs.md
+/next-env.d.ts
+/node_modules
+/requirements.md
+/tasks.md

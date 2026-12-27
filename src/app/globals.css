@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #f9f8f6;
+  --bg-surface: #efece6;
+  --primary: #c85a32;
+  --accent: #c85a32;
+  --accent-soft: #a84825;
+  --text-primary: #22201e;
+  --text-secondary: #6e6a63;
+  --border-color: #ddd7cc;
+}
+
+.dark {
+  --bg-primary: #121212;
+  --bg-surface: #0a0a0a;
+  --primary: #e07b54;
+  --accent: #e07b54;
+  --accent-soft: #c85a32;
+  --text-primary: #f5f2ec;
+  --text-secondary: #aba499;
+  --border-color: #35302b;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-surface: var(--bg-surface);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-border: var(--border-color);
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-jakarta);
+}
+
+* {
+  border-color: var(--border-color);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), Arial, sans-serif;
+}
+
+button,
+a {
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
