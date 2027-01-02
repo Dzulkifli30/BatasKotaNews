@@ -1,9 +1,12 @@
 "use client";
 
 import { ChevronDown, Menu, Search, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import batasDark from "@/app/assets/batasdark.png";
+import batasWhite from "@/app/assets/bataswhite.png";
 import type { Category } from "@/sanity/lib/types";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -37,10 +40,22 @@ export function Navbar({ categories }: NavbarProps) {
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="shrink-0 font-serif text-2xl font-bold tracking-tight text-primary sm:text-3xl"
+          className="shrink-0"
           onClick={closeMenu}
+          aria-label="BatasKotaNews"
         >
-          BatasKotaNews
+          <Image
+            src={batasWhite}
+            alt="BatasKotaNews"
+            priority
+            className="block h-9 w-auto object-contain sm:h-10 dark:hidden"
+          />
+          <Image
+            src={batasDark}
+            alt="BatasKotaNews"
+            priority
+            className="hidden h-9 w-auto object-contain sm:h-10 dark:block"
+          />
         </Link>
 
         <form onSubmit={handleSearch} className="hidden max-w-md flex-1 items-center gap-2 md:flex" role="search">
@@ -83,10 +98,10 @@ export function Navbar({ categories }: NavbarProps) {
         className="hidden border-t bg-background/90 md:block"
       >
         <div className="mx-auto flex h-11 max-w-5xl items-center justify-between gap-4 px-4 text-sm font-medium sm:px-6 lg:px-8">
-          <Link href="/" className="shrink-0 whitespace-nowrap hover:text-primary">
+          <Link href="/" className="shrink-0 whitespace-nowrap hover:text-accent">
             Home
           </Link>
-          <Link href="/latest" className="shrink-0 whitespace-nowrap hover:text-primary">
+          <Link href="/latest" className="shrink-0 whitespace-nowrap hover:text-accent">
             Berita Terbaru
           </Link>
 
